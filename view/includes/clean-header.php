@@ -4,7 +4,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 ?>   
    <header>
-        <div class="header-gruop">
+        <div class="header-group">
             <label for="menu-toggle" class="icon-btn white" aria-label="Menú">
                 <svg class="icon">
                     <use href="/DAM-Transversal/view/assets/img/icon-sprites.svg#menu"></use>

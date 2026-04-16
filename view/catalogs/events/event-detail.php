@@ -15,7 +15,7 @@
 
     <main class="page-main">
         <div class="layout-container">
-            <article class="card-panel event-editorial" aria-labelledby="evento-titulo">
+            <article class="card-panel event-layout" aria-labelledby="evento-titulo">
                 <section>
                     <h2 id="evento-titulo" class="section-title">Salón Monogatarya 2026</h2>
                     <figure class="event-hero-image">

@@ -6,11 +6,7 @@
     --header-height-tablet: 80px;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html,
 body {
@@ -89,10 +85,10 @@ body {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.btn:active {
-    transform: scale(0.96);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
+.btn-session { color: rgba(0, 0, 0, 0.85); background-color: rgba(255, 255, 255, 0.92); }
+.btn-register { color: rgba(255, 255, 255, 0.9); background-color: var(--surface); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.btn:active { transform: scale(0.96); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
 
 main {
     display: flex;
