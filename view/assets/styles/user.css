@@ -1,85 +1,30 @@
-/* ===== Layout general ===== */
-.profile-layout {
+.profile-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
 }
 
-/* ===== Caja avatar ===== */
 .avatar-box {
     display: grid;
     place-items: center;
-    background: #2a2a2a;
-    border-radius: 12px;
     padding: 1.5rem;
+    border-radius: 12px;
+    background: #2a2a2a;
     text-align: center;
 }
 
-.avatar-box img {
-    width: min(220px, 60%);
-    border-radius: 50%;
-    border: 2px solid #666;
-    margin-bottom: 1rem;
-}
-
-/* input file */
-.file-label {
-    font-weight: 600;
-    margin-bottom: .4rem;
-    display: block;
-}
-
-.avatar-box input[type="file"] {
-    width: 100%;
-}
-
-/* ===== Formulario ===== */
-.profile-form {
-    display: grid;
-    gap: 1rem;
-}
-
-.field label {
-    font-weight: 600;
-    display: block;
-    margin-bottom: .35rem;
-}
-
+.avatar-box img { width: min(220px, 60%); margin-bottom: 1rem; border: 2px solid #666; border-radius: 50%; }
+.file-label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.avatar-box input[type="file"] { width: 100%; }
+.profile-form { display: grid; gap: 1rem; }
+.field label { display: block; margin-bottom: .35rem; font-weight: 600; }
 .field input,
-.field textarea {
-    width: 100%;
-    background: #181818;
-    border: 1px solid #5a5a5a;
-    border-radius: 8px;
-    padding: .65rem .75rem;
-    color: #f5f5f5;
-    font-size: 1rem;
-}
+.field textarea { width: 100%; padding: .65rem .75rem; border: 1px solid #5a5a5a; border-radius: 8px; background: #181818; color: #f5f5f5; font-size: 1rem; }
+.field textarea { min-height: 80px; resize: vertical; }
+.field.full { grid-column: 1 / -1; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+:where(.field input, .field textarea, .avatar-box input[type="file"]):focus-visible { outline: 3px solid #ff9f9f; outline-offset: 2px; }
 
-.field textarea {
-    min-height: 80px;
-    resize: vertical;
-}
-
-.field.full {
-    grid-column: 1 / -1;
-}
-
-/* ===== Botones ===== */
-.profile-actions {
-    display: flex;
-    gap: .8rem;
-    flex-wrap: wrap;
-}
-
-:where(.field input, .field textarea, .avatar-box input[type="file"]):focus-visible {
-    outline: 3px solid #ff9f9f;
-    outline-offset: 2px;
-}
-
-/* ===== Responsive ===== */
 @media (max-width: 768px) {
-    .profile-layout {
-        grid-template-columns: 1fr;
-    }
+    .profile-grid { grid-template-columns: 1fr; }
 }
