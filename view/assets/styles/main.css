@@ -153,7 +153,6 @@ header {
     width: 100%;
 }
 
-.header-gruop,
 .header-group {
     display: flex;
     align-items: center;
@@ -175,7 +174,6 @@ header {
     height: auto;
 }
 
-.header-gruop h1,
 .header-group h1 {
     margin: 0;
     font-size: clamp(28px, 3.5vw, 48px);
@@ -183,7 +181,6 @@ header {
     line-height: 1;
 }
 
-.header-gruop .user-link .icon,
 .header-group .user-link .icon {
     width: 40px;
     height: 40px;
@@ -415,6 +412,38 @@ textarea {
     text-decoration: underline;
 }
 
+.footer-legal {
+    margin-top: 1rem;
+    color: #888;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.gallery-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.gallery-controls button,
+.gallery-controls label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.gallery-controls button:hover,
+.gallery-controls label:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
 @media screen and (max-width: 768px) {
     body { padding-top: 80px; }
     .header-group { position: relative; height: 80px; }
@@ -436,7 +465,6 @@ textarea {
         padding-top: 80px;
     }
 
-    .header-gruop,
     .header-group {
         position: relative;
         height: 80px;
@@ -457,7 +485,6 @@ textarea {
         transform: translateX(-50%);
     }
 
-    .header-gruop h1,
     .header-group h1 {
         display: none;
     }
@@ -468,7 +495,6 @@ textarea {
         padding-top: 70px;
     }
 
-    .header-gruop,
     .header-group {
         height: 70px;
     }

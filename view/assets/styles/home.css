@@ -20,7 +20,6 @@ body {
         url("../img/background-image.webp") center / cover no-repeat fixed;
 }
 
-.header-gruop,
 .header-group {
     display: flex;
     align-items: center;
@@ -30,13 +29,11 @@ body {
     background-color: var(--surface);
 }
 
-.header-gruop img,
 .header-group img {
     width: 75px;
     flex-shrink: 0;
 }
 
-.header-gruop h1,
 .header-group h1 {
     font-size: clamp(28px, 3.5vw, 48px);
     font-weight: 700;
@@ -69,7 +66,6 @@ body {
     transition: transform 0.12s ease, box-shadow 0.12s ease, background-color .2s ease;
 }
 
-.btn-sesion,
 .btn-session {
     color: rgba(0, 0, 0, 0.85);
     background-color: rgba(255, 255, 255, 0.92);
@@ -85,9 +81,6 @@ body {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.btn-session { color: rgba(0, 0, 0, 0.85); background-color: rgba(255, 255, 255, 0.92); }
-.btn-register { color: rgba(255, 255, 255, 0.9); background-color: var(--surface); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
 .btn:active { transform: scale(0.96); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
 
 main {
@@ -149,19 +142,16 @@ footer {
 }
 
 @media (max-width: 1024px) {
-    .header-gruop,
     .header-group {
         gap: 12px;
         min-height: var(--header-height-tablet);
         padding: 10px 24px;
     }
 
-    .header-gruop img,
     .header-group img {
         width: 60px;
     }
 
-    .header-gruop h1,
     .header-group h1 {
         font-size: clamp(20px, 3vw, 34px);
     }
@@ -188,7 +178,6 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .header-gruop,
     .header-group {
         flex-direction: column;
         align-items: center;
@@ -199,12 +188,10 @@ footer {
         text-align: center;
     }
 
-    .header-gruop img,
     .header-group img {
         width: 52px;
     }
 
-    .header-gruop h1,
     .header-group h1 {
         font-size: 20px;
         letter-spacing: 0.5px;
