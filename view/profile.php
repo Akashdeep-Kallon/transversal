@@ -30,7 +30,7 @@ $status = $userData['status'];
         <div class="layout-container">
             <section class="card-panel profile-panel" aria-labelledby="perfil-titulo">
                 <?php echo "<h2 id=\"perfil-titulo\" class=\"section-title\">Perfil " . htmlspecialchars(ucfirst($status)) . "</h2>"; ?>
-                <form class="profile-grid" action="/DAM-Transversal/controller/UserController.php" method="post">
+                <form class="profile-layout" action="/DAM-Transversal/controller/UserController.php" method="post">
                     <!-- COLUMNA IZQUIERDA -->
                     <aside class="avatar-box">
                         <img src="/DAM-Transversal/view/assets/img/logo.webp" alt="Avatar del usuario">

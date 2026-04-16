@@ -1,3 +1,4 @@
+.profile-layout,
 .profile-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -13,18 +14,68 @@
     text-align: center;
 }
 
-.avatar-box img { width: min(220px, 60%); margin-bottom: 1rem; border: 2px solid #666; border-radius: 50%; }
-.file-label { display: block; margin-bottom: .4rem; font-weight: 600; }
-.avatar-box input[type="file"] { width: 100%; }
-.profile-form { display: grid; gap: 1rem; }
-.field label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.avatar-box img {
+    width: min(220px, 60%);
+    margin-bottom: 1rem;
+    border: 2px solid #666;
+    border-radius: 50%;
+}
+
+.file-label {
+    display: block;
+    margin-bottom: .4rem;
+    font-weight: 600;
+}
+
+.avatar-box input[type="file"] {
+    width: 100%;
+}
+
+.profile-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 600;
+}
+
 .field input,
-.field textarea { width: 100%; padding: .65rem .75rem; border: 1px solid #5a5a5a; border-radius: 8px; background: #181818; color: #f5f5f5; font-size: 1rem; }
-.field textarea { min-height: 80px; resize: vertical; }
-.field.full { grid-column: 1 / -1; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-:where(.field input, .field textarea, .avatar-box input[type="file"]):focus-visible { outline: 3px solid #ff9f9f; outline-offset: 2px; }
+.field textarea {
+    width: 100%;
+    padding: .65rem .75rem;
+    border: 1px solid #5a5a5a;
+    border-radius: 8px;
+    background: #181818;
+    color: #f5f5f5;
+    font-size: 1rem;
+}
+
+.field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+:where(.field input, .field textarea, .avatar-box input[type="file"]):focus-visible {
+    outline: 3px solid #ff9f9f;
+    outline-offset: 2px;
+}
 
 @media (max-width: 768px) {
-    .profile-grid { grid-template-columns: 1fr; }
+    .profile-layout,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
 }

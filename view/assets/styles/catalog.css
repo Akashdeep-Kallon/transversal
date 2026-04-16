@@ -8,6 +8,52 @@
 
 .pagination {
     display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    background: #1a1a1a;
+    object-fit: cover;
+}
+
+.content-card .btn-link {
+    margin-top: auto;
+}
+
+.btn-muted {
+    background: #4b4b4b;
+    color: #d7d7d7;
+    cursor: not-allowed;
+}
+
+.btn-muted:hover {
+    background: #4b4b4b;
+}
+
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.empty-msg {
+    grid-column: 1 / -1;
+    padding: 2rem 0;
+    color: #aaa;
+    text-align: center;
+}
+
+.pagination,
+.paginacion {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
@@ -16,8 +62,11 @@
 }
 
 .pagination a,
+.paginacion a,
 .pagination-ellipsis,
-.pagination-disabled {
+.paginacion-ellipsis,
+.pagination-disabled,
+.paginacion-disabled {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -31,31 +80,114 @@
     transition: background 0.15s, color 0.15s;
 }
 
-.pagination a { border: 1px solid transparent; color: #ff4141; }
-.pagination a:hover { background: rgba(255, 65, 65, 0.12); border-color: #ff4141; }
-.pagination a:focus-visible { outline: 3px solid #ff9f9f; outline-offset: 2px; }
-.pagination a.pagination-active { pointer-events: none; cursor: default; background: #ff4141; color: #fff; }
-.pagination-disabled { border: 1px solid transparent; color: #555; cursor: not-allowed; }
-.pagination-ellipsis { min-width: 1.2rem; color: #888; pointer-events: none; }
+.pagination a,
+.paginacion a {
+    border: 1px solid transparent;
+    color: #ff4141;
+}
 
-@media (max-width: 900px) { .card-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .card-grid-3 { grid-template-columns: 1fr; } }
+.pagination a:hover,
+.paginacion a:hover {
+    background: rgba(255, 65, 65, 0.12);
+    border-color: #ff4141;
+}
 
+.pagination a:focus-visible,
+.paginacion a:focus-visible {
+    outline: 3px solid #ff9f9f;
+    outline-offset: 2px;
+}
+
+.pagination a.pagination-active,
+.paginacion a.paginacion-active {
+    pointer-events: none;
+    cursor: default;
+    background: #ff4141;
+    color: #fff;
+}
+
+.pagination-disabled,
+.paginacion-disabled {
+    border: 1px solid transparent;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis,
+.paginacion-ellipsis {
+    min-width: 1.2rem;
+    color: #888;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .card-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Event/detail shared layout ===== */
+.event-editorial,
 .event-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1.5rem;
 }
 
-.event-hero-image { margin: 0; }
-.event-hero-image img { width: 100%; max-height: 420px; border-radius: 12px; object-fit: cover; }
-.event-aside { padding: 1rem; border: 1px solid #2f2f2f; border-radius: 12px; background: #111; }
-.event-aside dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem .75rem; }
-.event-aside dt { font-weight: 700; }
-.stack-actions { display: grid; gap: .75rem; margin-top: 1rem; }
-.form-vertical { display: grid; gap: 1rem; }
+.event-hero-image {
+    margin: 0;
+}
+
+.event-hero-image img {
+    width: 100%;
+    max-height: 420px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.event-aside {
+    padding: 1rem;
+    border: 1px solid #2f2f2f;
+    border-radius: 12px;
+    background: #111;
+}
+
+.event-aside dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem .75rem;
+}
+
+.event-aside dt {
+    font-weight: 700;
+}
+
+.stack-actions {
+    display: grid;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.form-vertical {
+    display: grid;
+    gap: 1rem;
+}
+
 .form-vertical input,
 .form-vertical textarea,
-.form-vertical select { width: 100%; }
+.form-vertical select {
+    width: 100%;
+}
 
-@media (max-width: 1024px) { .event-layout { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) {
+    .event-editorial,
+    .event-layout {
+        grid-template-columns: 1fr;
+    }
+}
