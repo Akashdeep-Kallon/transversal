@@ -19,7 +19,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
     <?php
     require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/controller/CatalogController.php';
 
-    $result = new Catalog()->returnCatalog('Manga');
+    $result = (new Catalog())->returnCatalog('Manga');
     $query = $result['query'];
     $page = $result['page'];
     $totalPages = $result['totalPages'];

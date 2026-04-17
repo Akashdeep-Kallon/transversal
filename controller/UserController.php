@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $database = new Database();
     
-    $connection = $database()->getConnection();
+    $connection = $database->getConnection();
 
     $userController = new UserController($connection);
 
