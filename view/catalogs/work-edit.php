@@ -1,12 +1,18 @@
+<?php
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
+requireRole('promoter');
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../assets/styles/catalog.css" />
     <link rel="stylesheet" href="../assets/styles/main.css" />
-    <link rel="icon" type="image/png" href="/DAM-Transversal/view/assets/img/logo.webp" />
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/catalog.css" />
+    <link rel="icon" type="image/png" href="<?php echo ASSETS_URL; ?>/img/logo.webp" />
     <title>Monogatarya - Editar Obra</title>
 </head>
 
@@ -19,7 +25,7 @@
             <section class="card-panel" aria-labelledby="crear-evento-title">
                 <h2 id="crear-evento-title" class="section-title">Formulario de creación de obra</h2>
 
-                <form class="form-vertical" action="/DAM-Transversal/controller/CatalogController.php" method="post"
+                <form class="form-vertical" action="<?php echo CONTROLLER_URL; ?>/CatalogController.php" method="post"
                     enctype="multipart/form-data">
 
                     <div class="field-group">
@@ -40,11 +46,7 @@
                     </div>
                     <div class="field-group">
                         <label for="episodes">Number of episodes</label>
-                        <input id="episodes" type="number" name="episodes" required min="1">
-                    </div>
-                    <div class="field-group">
-                        <label for="duration">Episode duration (minutes)</label>
-                        <input id="duration" type="number" name="duration" required min="1">
+                        <input id="episodes" type="number" name="chapters" required min="1">
                     </div>
                     <div class="field-group">
                         <label for="image">Cover image URL</label>

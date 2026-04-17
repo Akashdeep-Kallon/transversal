@@ -1,15 +1,9 @@
 <?php
-session_start();
-require_once __DIR__ . '/../controller/UserController.php';
-
-$userController = new UserController();
-$userData = $userController->getLoggedUserProfileData();
-
-$name = $userData['name'];
-$surname = $userData['surname'];
-$email = $userData['email'];
-$status = $userData['status'];
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
+requireLogin();
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -29,14 +23,16 @@ $status = $userData['status'];
     <main class="page-main">
         <div class="layout-container">
             <section class="card-panel profile-panel" aria-labelledby="perfil-titulo">
-                <?php echo "<h2 id=\"perfil-titulo\" class=\"section-title\">Perfil " . htmlspecialchars(ucfirst($status)) . "</h2>"; ?>
+                <?php echo "<h2 id=\"perfil-titulo\" class=\"section-title\">Perfil " . htmlspecialchars(ucfirst($_SESSION['status'])) . "</h2>"; ?>
                 <form class="profile-layout" action="/DAM-Transversal/controller/UserController.php" method="post">
                     <!-- COLUMNA IZQUIERDA -->
                     <aside class="avatar-box">
                         <img src="/DAM-Transversal/view/assets/img/logo.webp" alt="Avatar del usuario">
 
-                        <label for="foto-user" class="file-label">Cambiar foto</label>
-                        <input id="foto-user" type="file" accept="image/*">
+                        <?php if (isPromoter()) { ?>
+                            <label for="foto-user" class="file-label">Cambiar foto</label>
+                            <input id="foto-user" type="file" accept="image/*">
+                        <?php } ?>
                     </aside>
 
                     <!-- COLUMNA DERECHA -->
@@ -45,19 +41,19 @@ $status = $userData['status'];
                         <div class="field">
                             <label for="nombre">Nombre</label>
                             <input id="nombre" name="nombre" required minlength="2"
-                                value="<?php echo htmlspecialchars($name); ?>">
+                                value="<?php echo htmlspecialchars($_SESSION['name']); ?>">
                         </div>
 
                         <div class="field">
                             <label for="apellido">Apellidos</label>
                             <input id="apellido" name="apellido" required minlength="2"
-                                value="<?php echo htmlspecialchars($surname); ?>">
+                                value="<?php echo htmlspecialchars($_SESSION['surname']); ?>">
                         </div>
 
                         <div class="field">
                             <label for="usuario">Correo electrónico</label>
                             <input id="usuario" name="usuario" required minlength="4"
-                                value="<?php echo htmlspecialchars($email); ?>">
+                                value="<?php echo htmlspecialchars($_SESSION['email']); ?>">
                         </div>
 
                         <div class="field">

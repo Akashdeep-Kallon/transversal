@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../model/db.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $catalog = new Catalog();
@@ -114,8 +115,7 @@ class Catalog
             $type = $_POST['type'];
             $title = $_POST['title'];
             $subtitle = $_POST['subtitle'];
-            $episodes = $_POST['episodes'];
-            $duration = $_POST['duration'];
+            $chapters = $_POST['chapters'];
             $image = $_POST['image'];
             //$video = $_FILES['video']['name'];
             $premiereDate = $_POST['premiere_date'];
@@ -129,7 +129,7 @@ class Catalog
                 '$type',
                 '$title',
                 '$subtitle',
-                $episodes,
+                $chapters,
                 '$image',
                 '$studio',
                 '$premiereDate',
@@ -143,7 +143,7 @@ class Catalog
                 $redirectType = 'anime';
             }
 
-            header('Location: /DAM-Transversal/view/catalogs/' . $redirectType . '/' . $redirectType . '-catalog.php');
+            header('Location: ' . VIEW_URL . '/catalogs/' . $redirectType . '/' . $redirectType . '-catalog.php');
             exit();
         }
     }
@@ -176,7 +176,7 @@ class Catalog
             )
         ");
 
-            header('Location: /DAM-Transversal/view/catalogs/events/event-catalog.php');
+            header('Location: ' . VIEW_URL . '/catalogs/events/event-catalog.php');
             exit();
         }
     }

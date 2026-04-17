@@ -1,19 +1,21 @@
 <?php
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
-require_once __DIR__ . '/../model/Users.php';
-require_once __DIR__ . '/../model/db.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/database.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/model/User.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $userController = new UserController();
+    $database = new Database();
+    
+    $connection = $database()->getConnection();
+
+    $userController = new UserController($connection);
 
     if (isset($_POST['register_lector'])) {
         $userController->register(false);
     }
 
-    if (isset($_POST['register_promotor'])) {
+    if (isset($_POST['register_promoter'])) {
         $userController->register(true);
     }
 
@@ -37,147 +39,146 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 class UserController
 {
+    private $connection;
+
+    public function __construct($connection)
+    {
+        $this->connection = $connection;
+    }
+
     public function register($status)
     {
-        if (!empty($_POST['name']) && !empty($_POST['lastname']) && !empty($_POST['email']) && !empty($_POST['password']) && !empty($_POST['password_confirm'])) {
-            $name = $_POST['name'];
-            $surname = $_POST['lastname'];
-            $email = $_POST['email'];
-            $password = $_POST['password'];
-            $password_confirm = $_POST['password_confirm'];
+        $location = AUTH_URL . "/register-" . ($status ? 'promoter' : 'reader') . ".php";
 
+        // Validar campos vacíos
+        if (empty($_POST['name']) || empty($_POST['lastname']) || empty($_POST['email']) || empty($_POST['password']) || empty($_POST['password_confirm'])) {
+            $this->errorMessage("Por favor, completa todos los campos para poder registrarse.", $location);
+        }
+
+        // Recoger datos
+        $name = $_POST['name'];
+        $surname = $_POST['lastname'];
+        $email = $_POST['email'];
+        $password = $_POST['password'];
+        $password_confirm = $_POST['password_confirm'];
 
         // VALIDACIONES
+        if (strlen($name) < 2) {
+            $this->errorMessage("Introduce un nombre válido (mínimo 2 caracteres).", $location);
+        }
 
-        // Validar email
+        if (strlen($surname) < 2) {
+            $this->errorMessage("Introduce un apellido válido (mínimo 2 caracteres).", $location);
+        }
+
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            echo "El email no tiene un formato válido";
-            exit();
+            $this->errorMessage("Introduce un correo electrónico válido.", $location);
         }
 
-        // Validar contraseña (mínimo 6 caracteres)
         if (strlen($password) < 6) {
-            echo "La contraseña debe tener al menos 6 caracteres";
-            exit();
+            $this->errorMessage("La contraseña debe tener al menos 6 caracteres.", $location);
         }
 
-        // Confirmación de contraseña
         if ($password !== $password_confirm) {
-            echo "Las contraseñas no coinciden";
+            $this->errorMessage("Las contraseñas no coinciden.", $location);
+        }
+
+        $this->connection->query("CALL sp_comprove_email('$email', @result)");
+        $result = $this->connection->query("SELECT @result AS exist");
+        $exist = intval($result->fetch_assoc()["exist"]);
+
+        if ($exist === 1) {
+            $this->errorMessage("El correo electrónico ya está registrado.", $location);
+        }
+
+        if ($exist === 0) {
+            $this->connection->query("INSERT INTO Users (email, status, name, surname, password)
+            VALUES ('$email', $status, '$name', '$surname', '$password')");
+
+            session_unset();
+
+            $user = new User($email, $status, $name, $surname, $password);
+            $user->setSessionUser();
+
+            header('Location: ' . VIEW_URL . '/profile.php');
             exit();
         }
 
-
-            $user = new Users($email, $status, $name, $surname, $password);
-
-            $db = new Database();
-            $connection = $db->getConnection();
-
-            $registered = $user->register($password_confirm, $connection);
-
-            if ($registered) {
-                $_SESSION['email'] = $email;
-                $_SESSION['usuario'] = $email;
-                $_SESSION['status'] = $status ? 1 : 0;
-
-                header('Location: /DAM-Transversal/view/profile.php');
-                exit();
-            }
-        } else {
-            // $error = "Por favor, completa todos los campos.";
-            // header("Location: register-lector.php?error=" . urlencode($error));
-            //    exit;
-        }
+        // Si no se registró
+        header("Location: " . $location);
         exit();
     }
 
-    // read all employees
     public function login()
     {
-        if (!empty($_POST['email']) && !empty($_POST['password'])) {
-            $email = $_POST['email'];
-            $password = $_POST['password'];
+        $location = AUTH_URL . "/login.php";
 
-            $db = new Database();
-            $connection = $db->getConnection();
-
-            $connection->query("CALL sp_login('$email', '$password', @result)");
-            $result = $connection->query("SELECT @result AS exist");
-            $row = $result->fetch_assoc();
-            $exist = intval($row["exist"]); // 1 o 0
-
-            if ($exist === 1) {
-                $_SESSION['email'] = $email;
-                $_SESSION['usuario'] = $email;
-
-                $userQuery = $connection->query("SELECT status FROM Users WHERE email = '$email'");
-                if ($userRow = $userQuery->fetch_assoc()) {
-                    $_SESSION['status'] = $userRow['status'];
-                }
-
-                header('Location: /DAM-Transversal/view/index.php');
-                exit();
-            } else {
-                // $error = "Correo electrónico o contraseña incorrectos. Inténtalo de nuevo.";
-                // header("Location: index.php?error=" . urlencode($error));
-                // exit();
-            }
-        } else {
-            // $error = "Por favor, completa todos los campos.";
-            // header("Location: register-lector.php?error=" . urlencode($error));
-            //    exit;
+        if (empty($_POST['email']) || empty($_POST['password'])) {
+            $this->errorMessage("Por favor, completa todos los campos para poder iniciar sesión.", $location);
         }
+
+        $email = $_POST['email'];
+        $password = $_POST['password'];
+
+        $userQuery = $this->connection->query("SELECT * FROM Users WHERE email = '$email' AND password = '$password'");
+
+        if ($userRow = $userQuery->fetch_assoc()) {
+            session_unset();
+
+            $user = new User($userRow['email'], $userRow['status'], $userRow['name'], $userRow['surname'], $userRow['password']);
+            $user->setSessionUser();
+
+            header('Location: ' . VIEW_URL . '/index.php');
+            exit();
+        } else {
+            $this->errorMessage("El correo electrónico o contraseña incorrectos.", $location);
+        }
+        // Si no se logea
+        header("Location: " . $location);
         exit();
     }
+
 
     public function logout()
     {
         session_unset();
+
+        if (ini_get("session.use_cookies")) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params["path"],
+                $params["domain"],
+                $params["secure"],
+                $params["httponly"]
+            );
+        }
+
         session_destroy();
-        header("Location: /DAM-Transversal/view/auth/login.php");
-        exit;
+
+        header("Cache-Control: no-cache, no-store, must-revalidate, max-age=0");
+        header("Location: " . AUTH_URL . "/login.php");
+        exit();
     }
 
-    public function getLoggedUserProfile()
+    public function update()
     {
-        if (empty($_SESSION['email'])) {
-            return null;
-        }
-
-        $db = new Database();
-        $connection = $db->getConnection();
-
-        $stmt = $connection->prepare("SELECT name, surname, email, status FROM Users WHERE email = ?");
-        $stmt->bind_param('s', $_SESSION['email']);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        return $result->fetch_assoc() ?: null;
     }
-
-    public function getLoggedUserProfileData()
-    {
-        $data = [
-            'name' => '',
-            'surname' => '',
-            'email' => '',
-            'status' => 'invitado',
-        ];
-
-        $profile = $this->getLoggedUserProfile();
-        if (empty($profile)) {
-            return $data;
-        }
-
-        return [
-            'name' => $profile['name'],
-            'surname' => $profile['surname'],
-            'email' => $profile['email'],
-            'status' => $profile['status'] ? 'promotor' : 'lector',
-        ];
-    }
-
-    public function update() {}
     // delete an employee
-    public function delete() {}
+    public function delete()
+    {
+    }
+
+    public function errorMessage($message, $location)
+    {
+        if (!isset($_SESSION['login_error']) || !is_array($_SESSION['login_error'])) {
+            $_SESSION['login_error'] = [];
+        }
+
+        $_SESSION['login_error'][] = $message;
+        header("Location: " . $location);
+        exit();
+    }
 }

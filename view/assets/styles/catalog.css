@@ -43,17 +43,16 @@
     text-align: center;
 }
 
-.field-group {
+.form-vertical {
     display: grid;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 1rem;
 }
 
-.field-group label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-weight: 600;
-}                                                                                                                                                                                                                                               
+.form-vertical input,
+.form-vertical textarea,
+.form-vertical select {
+    width: 100%;
+}
 
 .pagination {
     display: flex;
