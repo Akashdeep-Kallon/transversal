@@ -13,11 +13,22 @@
     text-align: center;
 }
 
-.avatar-box img {
+.avatar {
     width: min(220px, 60%);
-    margin-bottom: 1rem;
-    border: 2px solid #666;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
+    border: 2px solid #666;
+    background: #1f1f1f;
+}
+
+.avatar.avatar-svg {
+    padding: 25px;
+    fill: #fff;
+}
+
+.avatar.avatar-img {
+    object-fit: cover;
+    object-position: center;
 }
 
 .file-label {

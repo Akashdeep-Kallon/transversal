@@ -34,14 +34,14 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
             <?php unset($_SESSION['login_error']); ?>
         <?php } ?>
 
-        <form action="/controller/UserController.php" method="post">
+        <form action="<?php echo CONTROLLER_URL; ?>/UserController.php" method="POST">
 
             <label class="sr-only" for="promoter-name">Nombre</label>
             <input id="promoter-name" name="name" class="btn-input input-name" type="text" placeholder="Nombre" required
                 minlength="2" maxlength="30">
 
             <label class="sr-only" for="promoter-lastname">Apellido</label>
-            <input id="promoter-lastname" name="lastname" class="btn-input input-lastname" type="text"
+            <input id="promoter-lastname" name="username" class="btn-input input-lastname" type="text"
                 placeholder="Apellido" required minlength="2" maxlength="30">
 
             <label class="sr-only" for="promoter-email">Correo electrónico</label>

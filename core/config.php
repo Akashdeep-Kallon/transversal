@@ -14,10 +14,15 @@ header("Cache-Control: no-cache, no-store, must-revalidate, max-age=0");
 header("Pragma: no-cache");
 header("Expires: 0");
 
-// Constantes de URLs web (rutas absolutas)
+// Constantes de URLs
 define('BASE_URL', '/DAM-Transversal');
 define('ASSETS_URL', BASE_URL . '/view/assets');
 define('VIEW_URL', BASE_URL . '/view');
 define('CONTROLLER_URL', BASE_URL . '/controller');
 define('AUTH_URL', BASE_URL . '/view/auth');
+
+define('ANIME_URL', '/uploads/Anime/');
+define('EVENT_URL', '/uploads/Event/');
+define('MANGA_URL', '/uploads/Manga/');
+define('USER_URL', '/uploads/User/');
 ?>

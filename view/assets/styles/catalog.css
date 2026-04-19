@@ -54,6 +54,7 @@
     width: 100%;
 }
 
+/* ── Paginación ── */
 .pagination {
     display: flex;
     flex-wrap: wrap;
@@ -81,12 +82,12 @@
 
 .pagination a {
     border: 1px solid transparent;
-    color: #ff4141;
+    color: var(--accent, #b00020);
 }
 
 .pagination a:hover {
-    background: rgba(255, 65, 65, 0.12);
-    border-color: #ff4141;
+    background: rgba(176, 0, 32, 0.12);
+    border-color: var(--accent, #b00020);
 }
 
 .pagination a:focus-visible {
@@ -97,7 +98,7 @@
 .pagination a.pagination-active {
     pointer-events: none;
     cursor: default;
-    background: #ff4141;
+    background: var(--accent, #b00020);
     color: #fff;
 }
 
@@ -113,21 +114,8 @@
     pointer-events: none;
 }
 
-@media (max-width: 900px) {
-    .card-grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
 
-@media (max-width: 640px) {
-    .card-grid-3 {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ===== Event/detail shared layout ===== */
-.event-editorial,
-.event-layout {
+.event-editorial {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1.5rem;
@@ -140,21 +128,24 @@
 .event-hero-image img {
     width: 100%;
     max-height: 420px;
-    border-radius: 12px;
     object-fit: cover;
+    border-radius: 12px;
 }
 
 .event-aside {
-    padding: 1rem;
+    font-family: inherit;
+    background: #111;
     border: 1px solid #2f2f2f;
     border-radius: 12px;
-    background: #111;
+    padding: 1rem;
+    align-self: start;
 }
 
 .event-aside dl {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: .5rem .75rem;
+    margin: 0;
 }
 
 .event-aside dt {
@@ -167,15 +158,184 @@
     margin-top: 1rem;
 }
 
-.form-vertical {
-    display: grid;
-    gap: 1rem;
+video,
+audio {
+    width: 100%;
+    margin-top: .4rem;
+    border-radius: 8px;
 }
 
-.form-vertical input,
-.form-vertical textarea,
-.form-vertical select {
+details {
+    margin-top: 0.5rem;
+}
+
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.4rem 0;
+    color: inherit;
+}
+
+.field-help {
+    margin: .25rem 0 0;
+    color: #cdcdcd;
+    font-size: .92rem;
+}
+
+
+.work-subtitle {
+    color: #aaa;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.work-description {
+    font-size: 0.9rem;
+    color: #cdcdcd;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+}
+
+.aside-cover {
     width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 1rem;
+}
+
+/* Lista de capítulos */
+.chapter-heading {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    color: #ccc;
+    font-weight: 600;
+}
+
+.chapter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: calc(10 * 4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent, #b00020) #1a1a1a;
+}
+
+.chapter-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chapter-list::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+.chapter-list::-webkit-scrollbar-thumb {
+    background: var(--accent, #b00020);
+    border-radius: 4px;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.chapter-item:hover {
+    border-color: var(--accent, #b00020);
+    background: rgba(176, 0, 32, 0.06);
+}
+
+.chapter-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent, #b00020);
+    flex-shrink: 0;
+}
+
+.chapter-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.chapter-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chapter-subtitle {
+    font-size: 0.82rem;
+    color: #888;
+}
+
+.chapter-meta {
+    font-size: 0.82rem;
+    color: #888;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.manga-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.manga-container {
+    text-align: center;
+    padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .card-grid-3 {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -183,5 +343,11 @@
     .event-editorial,
     .event-layout {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .event-aside {
+        margin-top: 1rem;
     }
 }
