@@ -3,10 +3,14 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/controller/CatalogController.php';
 
-$type = $_GET['type'] ?? 'Anime';
+$type = $_GET['type'];
 $id = $_GET['id'] ?? 0;
 
 $result = (new Catalog())->returnWorkDetail($id, $type);
+$active = $result['active'];
+
+requiereActive($active);
+
 $title = $result['title'];
 $subtitle = $result['subtitle'];
 $image = $result['image'];
@@ -18,9 +22,12 @@ $gender = $result['gender'];
 $chapters = $result['chapters'];
 
 $redirectType = strtolower($type);
-if (!in_array($redirectType, ['anime', 'manga']))
+if ($redirectType !== 'anime' && $redirectType !== 'manga') {
     $redirectType = 'anime';
+}
+
 $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
+$coverUrl = getCoverImageUrl($image, $type);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -78,7 +85,7 @@ $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
                                     . '&idChapter=' . $chId
                                     . '&numberChapter=' . $chNum;
                                 ?>
-                                <li>
+                                <li class="chapter-row">
                                     <a class="chapter-item" href="<?php echo $chUrl; ?>">
                                         <span class="chapter-dot" aria-hidden="true"></span>
                                         <span class="chapter-info">
@@ -92,6 +99,15 @@ $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
                                             <?php } ?>
                                         </span>
                                     </a>
+                                    <?php if (isPromoter()) { ?>
+                                        <a class="chapter-edit-btn"
+                                            href="edit-chapter.php?type=<?php echo urlencode($type); ?>&id=<?php echo $id; ?>&idChapter=<?php echo $chId; ?>&numberChapter=<?php echo $chNum; ?>"
+                                            aria-label="Editar capítulo <?php echo $chNum; ?>">
+                                            <svg class="icon" aria-hidden="true">
+                                                <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#edit"></use>
+                                            </svg>
+                                        </a>
+                                    <?php } ?>
                                 </li>
                             <?php } ?>
                         </ul>
@@ -100,10 +116,8 @@ $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
 
                 <!-- Aside -->
                 <aside class="event-aside" aria-labelledby="datos-work">
-                    <?php if (!empty($image)) { ?>
-                        <img class="aside-cover" src="<?php echo htmlspecialchars($image); ?>"
-                            alt="Portada de <?php echo htmlspecialchars($title); ?>">
-                    <?php } ?>
+                    <img class="aside-cover" src="<?php echo htmlspecialchars($coverUrl); ?>"
+                        alt="Portada de <?php echo htmlspecialchars($title); ?>">
 
                     <?php if (!empty($description)) { ?>
                         <p class="work-description"><?php echo htmlspecialchars($description); ?></p>
@@ -142,7 +156,8 @@ $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
                             $firstUrl = $redirectType . '/' . $redirectType . '-read.php'
                                 . '?type=' . $type
                                 . '&id=' . $id
-                                . '&idChapter=' . $chapters[0]['ID_Chapter'];
+                                . '&idChapter=' . $chapters[0]['ID_Chapter']
+                                . '&numberChapter=' . $chapters[0]['Chapter_Number'];
                             ?>
                             <a href="<?php echo $firstUrl; ?>" class="btn btn-add">
                                 Empezar a ver
@@ -150,17 +165,12 @@ $linkMedia = ($redirectType === 'manga') ? MANGA_URL : ANIME_URL;
                         <?php } ?>
 
                         <?php if (isPromoter()) { ?>
-                            <a href="add-chapter.php" class="btn btn-add">
+                            <a href="add-chapter.php?type=<?php echo $type; ?>&id=<?php echo $id; ?>" class="btn btn-add">
                                 Subir capitulo
                             </a>
-                            <a href="work-edit.php?type=<?php echo $type; ?>&id=<?php echo $id; ?>"
-                                class="btn btn-add">
+                            <a href="work-edit.php?type=<?php echo $type; ?>&id=<?php echo $id; ?>" class="btn btn-add">
                                 Editar obra
                             </a>
-                            <a href="" class="btn btn-delete" name="delete_work">
-                                Elimminar obra
-                            </a>
-
                         <?php } ?>
                     </div>
                 </aside>

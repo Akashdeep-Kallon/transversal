@@ -3,13 +3,39 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
 ?>
 
+<!-- ══════════════════════════════════════════
+     Banner d'avís de cookies
+══════════════════════════════════════════ -->
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookieBannerTitle"
+    aria-describedby="cookieBannerDesc">
+    <div class="cookie-banner__inner">
+        <div class="cookie-banner__icon" aria-hidden="true">🍪</div>
+        <div class="cookie-banner__text">
+            <strong id="cookieBannerTitle">Uso de cookies</strong>
+            <p id="cookieBannerDesc">
+                çUtilizamos cookies propias y de terceros para mejorar tu experiencia, analizar el tráfico y
+                personalizar el contenido. Puedes aceptarlas todas o rechazarlas.
+            </p>
+        </div>
+        <div class="cookie-banner__actions">
+            <button id="cookieAccept" class="btn btn-cookie-accept" type="button">
+                Acceptar totes
+            </button>
+            <button id="cookieReject" class="btn btn-cookie-reject" type="button">
+                Rebutjar
+            </button>
+        </div>
+    </div>
+</div>
+
 <header>
     <div class="header-group">
-        <label for="menu-toggle" class="icon-btn white" aria-label="Menú">
+        <button id="menuBtn" class="icon-btn white" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="menuSidebar">
             <svg class="icon">
                 <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#menu"></use>
             </svg>
-        </label>
+        </button>
 
         <a href="<?php echo VIEW_URL; ?>/index.php" class="logo-link" aria-label="Volver a inicio">
             <img src="<?php echo ASSETS_URL; ?>/img/logo.webp" alt="Logo de la página Monogatarya">
@@ -63,15 +89,39 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/auth.php';
                 </span>
             </div>
 
-            <a href="<?php echo VIEW_URL; ?>/profile.php" class="icon-btn white user-link" aria-label="Ir al perfil">
-                <?php if (isPromoter() && !empty($_SESSION['avatar'])) { ?>
-                    <img src="<?php echo USER_URL . $_SESSION['avatar']; ?>" class="header-avatar">
+            <!-- Àrea de login controlada per jQuery segons l'estat de les cookies -->
+            <div id="loginArea">
+                <?php if (!isLogged()) { ?>
+                    <!-- Botó de login: visible si s'accepten cookies -->
+                    <a id="loginBtn" href="<?php echo VIEW_URL; ?>/auth/login.php" class="icon-btn white user-link"
+                        aria-label="Iniciar sesión">
+                        <svg class="icon">
+                            <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#usuario"></use>
+                        </svg>
+                    </a>
+                    <!-- Botó alternatiu: mostra de nou el banner si es rebutgen les cookies -->
+                    <button id="showCookieBannerBtn" class="icon-btn white user-link cookie-blocked-btn" type="button"
+                        title="Has d'acceptar les cookies per iniciar sessió" aria-label="Mostrar avís de cookies">
+                        <svg class="icon">
+                            <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#usuario"></use>
+                        </svg>
+                        <span class="cookie-blocked-badge" aria-hidden="true">!</span>
+                    </button>
                 <?php } else { ?>
-                    <svg class="icon">
-                        <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#usuario"></use>
-                    </svg>
+                    <!-- Usuari autenticat: botó de perfil sempre visible -->
+                    <a href="<?php echo VIEW_URL; ?>/profile.php" class="icon-btn white user-link"
+                        aria-label="Ir al perfil">
+                        <?php if (isPromoter() && !empty($_SESSION['avatar'])) { ?>
+                            <img src="<?php echo USER_URL . $_SESSION['avatar']; ?>" class="header-avatar">
+                        <?php } else { ?>
+                            <svg class="icon">
+                                <use href="<?php echo ASSETS_URL; ?>/img/icon-sprites.svg#usuario"></use>
+                            </svg>
+                        <?php } ?>
+                    </a>
                 <?php } ?>
-            </a>
+            </div>
+
         </div>
     </div>
 </header>

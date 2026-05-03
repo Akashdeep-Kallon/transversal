@@ -31,4 +31,12 @@ function isRole($role)
     return isset($_SESSION['status']) && $_SESSION['status'] === $role;
 }
 
+function requiereActive($active)
+{
+    if (!$active && !isPromoter()) {
+        http_response_code(403);
+        exit("No autorizado");
+    }
+}
+
 ?>

@@ -8,31 +8,24 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/auth.css">
+    <?php $assets = $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/view/assets'; ?>
+    <link rel="stylesheet"
+        href="<?php echo ASSETS_URL; ?>/styles/auth.css?v=<?php echo filemtime("$assets/styles/auth.css"); ?>">
     <link rel="icon" type="image/png" href="<?php echo ASSETS_URL; ?>/img/logo.webp" />
     <title>Monogatarya - Iniciar sesión</title>
 </head>
 
 <body>
     <main class="auth-container" aria-labelledby="login-title">
-        <button class="btn-back" type="button" onclick="history.back()"
-            aria-label="Volver a la página anterior">❮</button>
+        <button class="btn-back" type="button"
+            onclick="window.location.href='/DAM-Transversal/view/home.php'"
+            aria-label="Volver al inicio">
+            ❮
+        </button>
 
         <h1 id="login-title">Iniciar sesión</h1>
 
-        <?php if (!empty($_SESSION['login_error'])) { ?>
-            <div class="error-box">
-                <span class="icon">ⓘ</span>
-                <span>
-                    <?php
-                    foreach ($_SESSION['login_error'] as $error) {
-                        echo htmlspecialchars($error) . "<br>";
-                    }
-                    ?>
-                </span>
-            </div>
-            <?php unset($_SESSION['login_error']); ?>
-        <?php } ?>
+        <?php include $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/view/includes/message.php'; ?>
 
         <form action="<?php echo CONTROLLER_URL; ?>/UserController.php" method="post">
 
@@ -60,6 +53,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
             Recuérdame
         </label>
     </main>
+
 </body>
 
 </html>

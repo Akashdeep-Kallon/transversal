@@ -1,5 +1,9 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/database.php';
+
+$db = (new Database())->getConnection();
+$promotorsQuery = $db->query("SELECT name, surname, bio, avatar FROM Users WHERE status = 1");
 ?>
 
 <!DOCTYPE html>
@@ -8,10 +12,20 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/main.css" />
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/index.css" />
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/catalog.css" />
+    <?php
+    $assets = $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/view/assets';
+    ?>
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/main.css?v=<?php echo filemtime("$assets/styles/main.css"); ?>" />
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/index.css?v=<?php echo filemtime("$assets/styles/index.css"); ?>" />
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/styles/catalog.css?v=<?php echo filemtime("$assets/styles/catalog.css"); ?>" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
     <link rel="icon" type="image/png" href="<?php echo ASSETS_URL; ?>/img/logo.webp" />
+    <script src="<?php echo ASSETS_URL; ?>/js/jquery.js?v=<?php echo filemtime("$assets/js/jquery.js"); ?>" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
+    <script src="<?php echo ASSETS_URL; ?>/js/hover.js?v=<?php echo filemtime("$assets/js/hover.js"); ?>" defer></script>
+    <script src="<?php echo ASSETS_URL; ?>/js/slider1.js?v=<?php echo filemtime("$assets/js/slider1.js"); ?>" defer></script>
+    <script src="<?php echo ASSETS_URL; ?>/js/slider2.js?v=<?php echo filemtime("$assets/js/slider2.js"); ?>" defer></script>
     <title>Monogatarya - Página principal</title>
 </head>
 
@@ -30,22 +44,23 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
                         <a class="btn-link" href="catalogs/anime/anime-catalog.php">Explorar catálogo</a>
                     </div>
                 </div>
-                <div class="gallery" aria-label="Galería destacada">
-                    <input type="radio" name="slider" id="s1" checked>
-                    <input type="radio" name="slider" id="s2">
-                    <input type="radio" name="slider" id="s3">
+                <div class="gallery" id="heroGallery">
                     <div class="cards">
-                        <label for="s1" class="card" aria-label="Mostrar portada de One Piece">
+                        <div class="card">
                             <img src="<?php echo ASSETS_URL; ?>/gallery/card-onePiece.webp" alt="Portada de One Piece">
-                        </label>
-                        <label for="s2" class="card" aria-label="Mostrar portada de Dragon Ball Z">
+                            <p>One Piece</p>
+                        </div>
+                        <div class="card">
                             <img src="<?php echo ASSETS_URL; ?>/gallery/card-dragonBall.webp" alt="Portada de Dragon Ball Z">
-                        </label>
-                        <label for="s3" class="card" aria-label="Mostrar portada de Attack on Titan">
+                            <p>Dragon Ball Z</p>
+                        </div>
+                        <div class="card">
                             <img src="<?php echo ASSETS_URL; ?>/gallery/card-shingekyNoKyojin.webp" alt="Portada de Attack on Titan">
-                        </label>
+                            <p>Attack on Titan</p>
+                        </div>
                     </div>
                 </div>
+
             </section>
 
             <section class="card-panel" aria-labelledby="ultimos-title">
@@ -63,6 +78,28 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/core/config.php';
                         <h3>Shingeki Final</h3>
                         <p>Reedición coleccionista y debate de comunidad en el próximo evento.</p>
                     </article>
+                </div>
+            </section>
+
+            <!-- Slider Promotors (Slick) -->
+            <section class="card-panel">
+                <h2 class="section-title">Nuestros Promotores</h2>
+                <div class="sliderPromotors">
+                    <?php while ($promotor = $promotorsQuery->fetch()) { ?>
+                        <div class="slider-item slider-item-promotor">
+                            <?php if (!empty($promotor['avatar'])) { ?>
+                                <img src="<?php echo USER_URL . htmlspecialchars($promotor['avatar']); ?>"
+                                    alt="Foto de <?php echo htmlspecialchars($promotor['name']); ?>"
+                                    class="slider-avatar">
+                            <?php } else { ?>
+                                <div class="slider-avatar-placeholder">
+                                    <?php echo strtoupper(substr($promotor['name'], 0, 1)); ?>
+                                </div>
+                            <?php } ?>
+                            <h3><?php echo htmlspecialchars($promotor['name']) . ' ' . htmlspecialchars($promotor['surname']); ?></h3>
+                            <p><?php echo htmlspecialchars($promotor['bio'] ?? 'Promotor de Monogatarya'); ?></p>
+                        </div>
+                    <?php } ?>
                 </div>
             </section>
 

@@ -18,7 +18,7 @@ $premiere = $result['premiere'];
 $studio = $result['studio'];
 $gender = $result['gender'];
 $chapters = $result['chapters'];
-$active = $result['Active'];
+$active = $result['active'];
 
 ?>
 
@@ -45,6 +45,7 @@ $active = $result['Active'];
 
                 <form class="form-vertical" action="<?php echo CONTROLLER_URL; ?>/CatalogController.php" method="post"
                     enctype="multipart/form-data">
+                    <input type="hidden" name="id" value="<?php echo htmlspecialchars($id); ?>">
 
                     <div class="field-group">
                         <label for="tipo-obra">Tipo</label>
@@ -54,7 +55,7 @@ $active = $result['Active'];
                     <div class="field-group">
                         <label for="title">Título de la obra</label>
                         <input id="title" type="text" name="title" value="<?php echo htmlspecialchars($title); ?>"
-                            required minlength="5" maxlength="50">
+                            required minlength="1" maxlength="50">
                     </div>
 
                     <div class="field-group">
@@ -64,18 +65,18 @@ $active = $result['Active'];
                     </div>
 
                     <div class="field-group">
-                        <label for="image-file" class="file-label">Subir imagen de portada</label>
+                        <label for="image-file" class="file-label">Subir imagen de portada (Png, Jpg, Webp...)</label>
                         <input id="image-file" type="file" accept="image/*" name="image_file">
                     </div>
 
                     <div class="field-group">
-                        <label for="image-url">URL de la imagen de portada</label>
+                        <label for="image-url">URL de la imagen de portada (opcional)</label>
                         <input id="image-url" type="text" name="image_url"
                             value="<?php echo htmlspecialchars($image); ?>">
                     </div>
 
                     <div class="field-group">
-                        <label for="video">Subir tráiler</label>
+                        <label for="video">Subir tráiler (opcional)</label>
                         <input id="video" type="file" name="video" accept="video/*">
                     </div>
 
@@ -99,7 +100,7 @@ $active = $result['Active'];
 
                     <div class="field-group">
                         <label for="description">Descripción</label>
-                        <textarea id="description" name="description" required minlength="10" maxlength="500"><?php
+                        <textarea id="description" name="description" maxlength="500"><?php
                         echo htmlspecialchars($description);
                         ?></textarea>
                     </div>
@@ -115,19 +116,7 @@ $active = $result['Active'];
                         <button type="reset" class="btn btn-delete" name="">Reiniciar</button>
                     </div>
                 </form>
-                <?php if (!empty($_SESSION['login_error'])) { ?>
-                    <div class="error-box">
-                        <span class="icon">ⓘ</span>
-                        <span>
-                            <?php
-                            foreach ($_SESSION['login_error'] as $error) {
-                                echo htmlspecialchars($error) . "<br>";
-                            }
-                            ?>
-                        </span>
-                    </div>
-                    <?php unset($_SESSION['login_error']); ?>
-                <?php } ?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/DAM-Transversal/view/includes/message.php'; ?>
             </section>
         </div>
     </main>
